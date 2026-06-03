@@ -1,0 +1,264 @@
+{
+  "language": "es",
+  "variant": "mx-latam",
+  "version": "1.0",
+  "updated": "2026-04-02",
+  "source": "NousResearch/autonovel + antislop-sampler + market research 2026-04 (Mexico/LatAm)",
+
+  "tier1_kill": {
+    "description": "见即杀 — 出现一次就必须替换",
+    "words": {
+      "formal_connectors": [
+        "Cabe destacar", "Es importante señalar", "En este sentido",
+        "Desempeña un papel fundamental", "En definitiva",
+        "Es importante mencionar que", "Asimismo", "De igual manera"
+      ],
+      "ai_prefix_slop": [
+        "Es importante destacar que", "Resulta relevante mencionar",
+        "En el contexto actual", "Dicho lo anterior",
+        "Como se mencionó anteriormente"
+      ],
+      "romance_slop": [
+        "una mezcla de emociones", "su corazón latió con fuerza",
+        "un escalofrío recorrió su espina dorsal",
+        "sus ojos se oscurecieron", "algo cambió entre ellos",
+        "la electricidad crepitó entre ellos",
+        "una sinfonía de sensaciones", "un caleidoscopio de emociones",
+        "algo primitivo se agitó en su interior",
+        "el peso de sus palabras se asentó",
+        "ojos de obsidiana", "voz aterciopelada"
+      ],
+      "filler_transitions": [
+        "En resumen", "En conclusión",
+        "Sin lugar a dudas", "Cabe mencionar que",
+        "Es menester señalar", "Resulta pertinente"
+      ]
+    }
+  },
+
+  "tier2_suspect": {
+    "description": "可疑词 — 单段3个以上触发重写",
+    "words": {
+      "connectors": [
+        "No obstante", "Por otro lado", "Además", "Sin duda",
+        "Es decir", "A su vez", "En otras palabras",
+        "Fundamentalmente", "Evidentemente", "De hecho"
+      ],
+      "overused_when_clustered": [
+        "Sin embargo"
+      ],
+      "romance_cluster": [
+        "mirada intensa", "labios temblorosos", "corazón desbocado",
+        "respiración agitada", "piel ardiente",
+        "a pesar de sí misma", "a pesar de sí mismo",
+        "no pudo evitar", "susurró", "murmuró",
+        "algo en sus ojos", "el fantasma de una sonrisa",
+        "el calor se acumuló en", "el pulso se aceleró",
+        "la sangre rugió en sus oídos"
+      ]
+    }
+  },
+
+  "tier3_waste": {
+    "description": "废话短语 — 全删，无讨论余地",
+    "phrases": [
+      "En pocas palabras",
+      "Para resumir",
+      "Como ya se ha mencionado",
+      "Huelga decir que",
+      "Es sabido que",
+      "Valga la redundancia",
+      "Dicho esto",
+      "Sobra decir que",
+      "Como es bien sabido",
+      "Ni que decir tiene"
+    ]
+  },
+
+  "structural_antipatterns": {
+    "description": "12个结构反模式 — 检测到即标记",
+    "patterns": [
+      {
+        "id": "SP01",
+        "name": "Sobreexplicación",
+        "signal": "Acción/diálogo seguido inmediatamente de explicación emocional",
+        "example_bad": "Sus manos temblaron. Tenía miedo.",
+        "example_good": "Sus manos temblaron.",
+        "fix": "信任画面，砍掉解释"
+      },
+      {
+        "id": "SP02",
+        "name": "Triada compulsiva",
+        "signal": "感官/情感/动作总是三个一组：pasión, deseo y algo que no podía nombrar",
+        "fix": "用两个或不规则数量"
+      },
+      {
+        "id": "SP03",
+        "name": "Negación triple",
+        "signal": "No era X. No era Y. Era Z. 反复出现",
+        "fix": "全文最多用1次"
+      },
+      {
+        "id": "SP04",
+        "name": "Catálogo de pensamientos",
+        "signal": "Pensó en X. Pensó en Y. También pensó en Z.",
+        "fix": "用碎片内心戏、动作节拍、对话替代"
+      },
+      {
+        "id": "SP05",
+        "name": "Abuso de símiles",
+        "signal": "como si / cual / semejante a 每千字超过2个",
+        "fix": "每千字最多1个明喻，多用暗喻和具体细节"
+      },
+      {
+        "id": "SP06",
+        "name": "Abuso de cortes",
+        "signal": "每章5+场景分割线",
+        "fix": "每章最多2个，仅用于时空跳转"
+      },
+      {
+        "id": "SP07",
+        "name": "Uniformidad de párrafos",
+        "signal": "连续5段以上长度相近",
+        "fix": "刻意加入1-2句冲击短段"
+      },
+      {
+        "id": "SP08",
+        "name": "Arco emocional predecible",
+        "signal": "tensión → explosión → resolución 模板化循环",
+        "fix": "加入意外：错误时机的对话、提前爆发、无声崩溃"
+      },
+      {
+        "id": "SP09",
+        "name": "Final de capítulo repetitivo",
+        "signal": "每章都以感悟句或悬念句结尾",
+        "fix": "可以用动作、对话、甚至半句话结尾"
+      },
+      {
+        "id": "SP10",
+        "name": "Diálogo simétrico",
+        "signal": "两个角色用相同的修辞结构说话",
+        "fix": "每个角色必须有独特的语言DNA"
+      },
+      {
+        "id": "SP11",
+        "name": "Diálogo literario",
+        "signal": "角色说话像写论文，完整、优美、不口语",
+        "fix": "加入 mexicanismos、犹豫、打断、不完整句"
+      },
+      {
+        "id": "SP12",
+        "name": "Resumen vs escena",
+        "signal": "过多 'La mañana pasó...' 式概述代替即时场景",
+        "fix": "70%+应是即时场景（有对话/动作/感官）"
+      }
+    ]
+  },
+
+  "dialogue_naturalness": {
+    "mexicanismos": {
+      "description": "墨西哥/拉美口语元素 — 零使用 = AI标志",
+      "must_include": [
+        "neta", "chido", "mijo", "mija", "a poco", "órale",
+        "güey", "no manches", "chale", "fresa"
+      ],
+      "frequency": "每个对话场景至少1-2个，不可堆砌"
+    },
+    "fillers": {
+      "description": "语气词 — 自然对话必备，target: 每场景2-4个",
+      "words": [
+        "pues", "¿verdad?", "¿no?", "o sea", "bueno",
+        "este...", "¿mande?", "ay", "híjole", "ándale"
+      ]
+    },
+    "informal_contractions": {
+      "description": "口语缩写 — 非正式角色必须使用",
+      "forms": {
+        "pa'": "para",
+        "'orita": "ahorita",
+        "pos": "pues",
+        "'tá": "está",
+        "'onde": "donde",
+        "pa'l": "para el",
+        "nomás": "nada más"
+      }
+    },
+    "interruption_markers": {
+      "description": "真实对话有打断。每段延长对话至少1次。",
+      "patterns": ["—", "em-dash 打断", "... 尾音消失", "不完整句"]
+    },
+    "dialogue_tag_rules": {
+      "workhorse": "dijo",
+      "occasional": ["preguntó", "contestó", "respondió"],
+      "suspect_if_overused": ["susurró", "murmuró", "exclamó", "gruñó", "ronroneó"],
+      "rule": "dijo 应占60%+的对话标签。花式标签每场景最多2个。"
+    }
+  },
+
+  "cultural_sensitivity": {
+    "catholic_culture": {
+      "description": "天主教文化可以作为故事驱动力（Catholic guilt），但不嘲讽信仰本身",
+      "allowed": "角色因信仰产生内心冲突、家庭压力、禁忌爱情",
+      "forbidden": "嘲讽弥撒/圣事、丑化神父/修女为反面角色模板"
+    },
+    "forbidden_stereotypes": [
+      "墨西哥 = 毒贩/暴力的刻板印象",
+      "原住民文化挪用（把仪式当异域装饰）",
+      "政治站队（支持/反对特定政党/运动）",
+      "美国 = 天堂 vs 墨西哥 = 地狱 的二元叙事"
+    ],
+    "family_dynamics": {
+      "description": "mamá 和 abuela 是情感中心，家庭是核心社会单位",
+      "note": "阶级差异是故事核心冲突源：fresa vs naco、norte vs sur、old money vs new money"
+    }
+  },
+
+  "market_info": {
+    "platforms": {
+      "wattpad": {
+        "role": "免费引流，建立读者群",
+        "language_note": "西语是 Wattpad 第二大语言"
+      },
+      "dreame": {
+        "role": "付费变现",
+        "chapter_rules": {
+          "word_count": "1200-1500 words per chapter",
+          "total_length": "30-80 chapters",
+          "free_chapters": "5-10 chapters free",
+          "update_frequency": "daily or every-other-day"
+        }
+      }
+    },
+    "hot_tropes_2026": [
+      "billionaire romance (romance con millonario)",
+      "enemies-to-lovers (de enemigos a amantes)",
+      "revenge arc (arco de venganza)",
+      "class conflict (conflicto de clases — fresa/naco)",
+      "telenovela经典模式: secret baby, amnesia, twin swap",
+      "contract marriage (matrimonio por contrato)",
+      "alpha possesivo (werewolf/mafia variant)",
+      "second chance romance",
+      "narco romance (谨慎处理，避免美化暴力)",
+      "found family"
+    ],
+    "content_windows": {
+      "dia_de_los_muertos": { "month": "11月", "themes": "亡灵、家族记忆、跨越生死的爱" },
+      "navidad_posadas": { "month": "12月", "themes": "家庭团聚、归乡、旧情重燃" },
+      "san_valentin": { "month": "2月", "themes": "浪漫、表白、甜宠" },
+      "semana_santa": { "month": "3-4月", "themes": "禁忌、信仰冲突、小镇秘密" },
+      "dia_de_la_madre": { "date": "5月10日", "themes": "母女关系、代际冲突、和解" }
+    }
+  },
+
+  "statistical_thresholds": {
+    "description": "统计层门槛 — 可量化检测",
+    "sentence_length_stddev_min": 8,
+    "paragraph_length_cv_min": 0.3,
+    "simile_per_1000_chars_max": 2,
+    "scene_divider_per_chapter_max": 2,
+    "tier1_count_max": 0,
+    "tier2_per_paragraph_max": 2,
+    "dialogue_incomplete_ratio_min": 0.2,
+    "mexicanismo_per_scene_min": 1
+  }
+}

@@ -1,0 +1,17 @@
+# dependencies
+node_modules/
+
+# secrets / env
+.env
+.env.local
+*.key
+
+# editor / OS
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# scratch output
+*.out.md
+tmp/

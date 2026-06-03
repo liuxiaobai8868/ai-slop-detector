@@ -1,0 +1,30 @@
+{
+  "name": "ai-slop-detector",
+  "version": "1.0.0",
+  "description": "Multilingual AI-slop detector and de-slopping toolkit (zh/en/es/ar/hi). Detect, score, and rewrite AI-generated writing patterns.",
+  "type": "commonjs",
+  "bin": {
+    "slop-scan": "scan.js"
+  },
+  "scripts": {
+    "scan": "node scan.js",
+    "deai": "node deai.js",
+    "mix": "node mix-rewrite.js",
+    "example": "node scan.js examples/sample-zh.md"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "ai-detection",
+    "ai-slop",
+    "anti-slop",
+    "humanizer",
+    "claude",
+    "writing",
+    "deai",
+    "multilingual"
+  ],
+  "license": "MIT",
+  "dependencies": {}
+}

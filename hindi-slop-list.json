@@ -1,0 +1,365 @@
+{
+  "language": "hi",
+  "version": "1.0",
+  "updated": "2026-04-02",
+  "description": "印地语网文 ANTI-SLOP 禁词系统 — 基于印度市场研究 + Pratilipi/Pocket FM 生态",
+  "source": "NousResearch/autonovel + market research 2026-04 + Indian fiction platform analysis",
+
+  "tier1_kill": {
+    "description": "见即杀 — 出现一次就必须替换",
+    "words": {
+      "overly_formal_ai": [
+        {"hi": "इस संदर्भ में", "roman": "is sandarbh mein", "en": "in this context"},
+        {"hi": "यह ध्यान देने योग्य है", "roman": "yah dhyan dene yogya hai", "en": "it is noteworthy"},
+        {"hi": "महत्वपूर्ण भूमिका निभाता है", "roman": "mahatvapurn bhumika nibhata hai", "en": "plays an important role"},
+        {"hi": "इसके अतिरिक्त", "roman": "iske atirikt", "en": "in addition"},
+        {"hi": "निष्कर्ष रूप में", "roman": "nishkarsh roop mein", "en": "in conclusion"},
+        {"hi": "उल्लेखनीय है कि", "roman": "ullekhniy hai ki", "en": "it is notable that"},
+        {"hi": "यह कहना अतिशयोक्ति नहीं होगी", "roman": "yah kehna atishayokti nahin hogi", "en": "it would not be an exaggeration to say"},
+        {"hi": "इस बात से इनकार नहीं किया जा सकता", "roman": "is baat se inkar nahin kiya ja sakta", "en": "it cannot be denied"}
+      ],
+      "romance_slop": [
+        {"hi": "उसका दिल जोर से धड़कने लगा", "roman": "uska dil zor se dhadakne laga", "en": "her heart started beating fast"},
+        {"hi": "एक अजीब सी सिहरन", "roman": "ek ajeeb si sihran", "en": "a strange shiver"},
+        {"hi": "उसकी गहरी आँखें", "roman": "uski gahri aankhein", "en": "his deep eyes"},
+        {"hi": "कुछ बदल गया उनके बीच", "roman": "kuch badal gaya unke beech", "en": "something changed between them"},
+        {"hi": "उसके होंठ काँप रहे थे", "roman": "uske honth kaanp rahe the", "en": "her lips were trembling"},
+        {"hi": "उसकी साँसें रुक सी गईं", "roman": "uski saansein ruk si gayin", "en": "her breath stopped"},
+        {"hi": "उसके शरीर में बिजली दौड़ गई", "roman": "uske shareer mein bijli daud gayi", "en": "electricity ran through her body"},
+        {"hi": "उसकी आँखों में कुछ था", "roman": "uski aankhon mein kuch tha", "en": "there was something in his eyes"}
+      ],
+      "sanskritized_filler": [
+        {"hi": "तत्पश्चात", "roman": "tatpashchat", "en": "thereafter"},
+        {"hi": "अतएव", "roman": "ataev", "en": "therefore (archaic)"},
+        {"hi": "यथोचित", "roman": "yathochit", "en": "as appropriate (archaic)"},
+        {"hi": "सर्वथा", "roman": "sarvatha", "en": "entirely (archaic)"},
+        {"hi": "यद्यपि", "roman": "yadyapi", "en": "although (archaic Sanskrit)"}
+      ]
+    }
+  },
+
+  "tier2_suspect": {
+    "description": "可疑词 — 单段3个以上触发重写",
+    "words": {
+      "formal_connectors": [
+        {"hi": "तथापि", "roman": "tathapi", "en": "however (Sanskrit)"},
+        {"hi": "इसके बावजूद", "roman": "iske bavjud", "en": "despite this"},
+        {"hi": "निस्संदेह", "roman": "nissandeh", "en": "undoubtedly"},
+        {"hi": "वास्तव में", "roman": "vastav mein", "en": "in reality"},
+        {"hi": "अत:", "roman": "atah", "en": "therefore (Sanskrit)"},
+        {"hi": "किंतु", "roman": "kintu", "en": "but (Sanskrit)"}
+      ],
+      "romance_cluster": [
+        {"hi": "तीव्र नज़र", "roman": "teevra nazar", "en": "intense gaze"},
+        {"hi": "धड़कता दिल", "roman": "dhadakta dil", "en": "beating heart"},
+        {"hi": "काँपते हाथ", "roman": "kaanpte haath", "en": "trembling hands"},
+        {"hi": "गहरी साँस", "roman": "gahri saans", "en": "deep breath"},
+        {"hi": "उसकी नमी भरी आँखें", "roman": "uski nami bhari aankhein", "en": "her moist eyes"},
+        {"hi": "दिल की धड़कन", "roman": "dil ki dhadkan", "en": "heartbeat"},
+        {"hi": "बेचैन रात", "roman": "bechain raat", "en": "restless night"},
+        {"hi": "ठंडी साँस", "roman": "thandi saans", "en": "cold breath"}
+      ],
+      "vague_adjectives": [
+        {"hi": "अत्यंत", "roman": "atyant", "en": "extremely"},
+        {"hi": "अत्यधिक", "roman": "atyadhik", "en": "excessively"},
+        {"hi": "अद्भुत", "roman": "adbhut", "en": "wonderful"},
+        {"hi": "अविश्वसनीय", "roman": "avishvasniy", "en": "unbelievable"},
+        {"hi": "अकल्पनीय", "roman": "akalpaniy", "en": "unimaginable"}
+      ]
+    }
+  },
+
+  "tier3_waste": {
+    "description": "废话短语 — 全删，无讨论余地",
+    "phrases": [
+      {"hi": "संक्षेप में", "roman": "sankshep mein", "en": "in brief"},
+      {"hi": "सारांश में", "roman": "saransh mein", "en": "in summary"},
+      {"hi": "जैसा कि पहले उल्लेख किया गया", "roman": "jaisa ki pahle ullekh kiya gaya", "en": "as mentioned earlier"},
+      {"hi": "कहने की आवश्यकता नहीं", "roman": "kehne ki avashyakta nahin", "en": "needless to say"},
+      {"hi": "यह तो सबको पता है", "roman": "yah to sabko pata hai", "en": "everyone knows this"},
+      {"hi": "जैसा कि सर्वविदित है", "roman": "jaisa ki sarvavidit hai", "en": "as is well known"},
+      {"hi": "सीधे शब्दों में कहें तो", "roman": "seedhe shabdon mein kahein to", "en": "to put it simply"},
+      {"hi": "अंत में", "roman": "ant mein", "en": "in the end / finally (as filler)"}
+    ]
+  },
+
+  "structural_antipatterns": {
+    "description": "14个结构反模式 — 含12个通用 + 2个印度特色",
+    "patterns": [
+      {
+        "id": "SP01",
+        "name": "过度解释 (Show-then-tell)",
+        "signal": "场景画面后紧跟叙述解释同一内容",
+        "fix": "信任画面，砍掉解释段"
+      },
+      {
+        "id": "SP02",
+        "name": "三连列举",
+        "signal": "感官/情感/动作总是三个一组出现",
+        "fix": "用两个或不规则数量"
+      },
+      {
+        "id": "SP03",
+        "name": "否定三连",
+        "signal": "नहीं...नहीं...बल्कि (not X, not Y, but Z) 反复出现",
+        "fix": "全文最多用1次"
+      },
+      {
+        "id": "SP04",
+        "name": "思考清单化",
+        "signal": "उसने सोचा X। उसने सोचा Y。列举式内心独白",
+        "fix": "用碎片动作、闪回画面、对话替代"
+      },
+      {
+        "id": "SP05",
+        "name": "比喻过密",
+        "signal": "每千字超过2个明喻（जैसे/मानो/गोया）",
+        "fix": "每千字最多1个明喻，多用暗喻"
+      },
+      {
+        "id": "SP06",
+        "name": "分割线依赖",
+        "signal": "用---逃避场景过渡",
+        "fix": "每章最多2个，仅用于时空大跳转"
+      },
+      {
+        "id": "SP07",
+        "name": "段落均匀",
+        "signal": "连续5段以上长度相近",
+        "fix": "刻意加入1-2句冲击短段"
+      },
+      {
+        "id": "SP08",
+        "name": "情绪弧可预测",
+        "signal": "压抑→爆发→释然 模板化循环",
+        "fix": "加入意外：错误时机的笑、提前爆发、无声崩溃"
+      },
+      {
+        "id": "SP09",
+        "name": "章末公式化",
+        "signal": "每章都以感悟句或悬念句结尾",
+        "fix": "可以用动作、对话、甚至半句话结尾"
+      },
+      {
+        "id": "SP10",
+        "name": "对话书面化",
+        "signal": "角色说话像写作文 — 纯 शुद्ध हिंदी，无口语词",
+        "fix": "加入 yaar, achha, matlab 等语气词"
+      },
+      {
+        "id": "SP11",
+        "name": "对话对称",
+        "signal": "两个角色用相同的句式结构说话",
+        "fix": "每个角色必须有独特的语言DNA"
+      },
+      {
+        "id": "SP12",
+        "name": "场景/概述失衡",
+        "signal": "用概述代替即时场景",
+        "fix": "70%+应是即时场景（有对话/动作/感官）"
+      },
+      {
+        "id": "SP13",
+        "name": "过度 Sanskritized Hindi",
+        "signal": "对话中使用 शुद्ध हिंदी (shuddh Hindi) — 没有正常人这样说话",
+        "example_bad": "मैं इस विषय में अपनी सहमति प्रदान करता हूँ (I provide my agreement on this matter)",
+        "example_good": "हाँ, मुझे भी ऐसा ही लगता है (Yeah, I feel the same)",
+        "fix": "用日常口语替代。城市角色必须有 Hinglish"
+      },
+      {
+        "id": "SP14",
+        "name": "文化泛化",
+        "signal": "说 'मिठाई' (sweets) 而不说 gulab jamun / jalebi；说 'त्योहार' (festival) 而不说 Diwali / Holi",
+        "example_bad": "त्योहार पर उसने मिठाई खाई (She ate sweets on the festival)",
+        "example_good": "दिवाली पर माँ ने गुलाब जामुन बनाए (Mom made gulab jamun on Diwali)",
+        "fix": "必须用具体名称：节日、食物、地点、品牌"
+      }
+    ]
+  },
+
+  "dialogue_naturalness": {
+    "hinglish_borrowings": {
+      "description": "城市角色对话中必须自然混入的英语借词。Zero = AI flag。",
+      "mandatory_words": [
+        "meeting", "deadline", "basically", "actually", "cool", "sorry",
+        "thanks", "office", "phone", "message", "okay", "college",
+        "boss", "company", "date", "time", "plan", "problem",
+        "cancel", "confirm", "update", "delete", "block", "ignore"
+      ]
+    },
+    "filler_particles": {
+      "description": "语气词/填充词 — 自然口语必须含有。Target: 每场对话2-4个。",
+      "words": [
+        {"hi": "यार", "roman": "yaar", "en": "dude/man", "usage": "informal, between friends"},
+        {"hi": "अच्छा", "roman": "achha", "en": "oh/really/okay", "usage": "universal filler, tone-dependent"},
+        {"hi": "हाँ", "roman": "haan", "en": "yeah", "usage": "agreement, also rhetorical"},
+        {"hi": "मतलब", "roman": "matlab", "en": "I mean / like", "usage": "hedging, explaining"},
+        {"hi": "बस", "roman": "bas", "en": "that's it / just", "usage": "conclusive or minimizing"},
+        {"hi": "ना", "roman": "na", "en": "right? / isn't it?", "usage": "tag question, seeking agreement"},
+        {"hi": "रे/री", "roman": "re/ri", "en": "hey (m/f)", "usage": "calling attention, casual"},
+        {"hi": "अरे", "roman": "are", "en": "oh! / hey!", "usage": "surprise, calling out"},
+        {"hi": "चल", "roman": "chal", "en": "come on / let's go", "usage": "urging, dismissing"},
+        {"hi": "देख", "roman": "dekh", "en": "look / see", "usage": "drawing attention"},
+        {"hi": "सुन", "roman": "sun", "en": "listen", "usage": "getting attention before important point"}
+      ]
+    },
+    "slang_terms": {
+      "description": "日常俚语 — 年轻城市角色必须使用",
+      "words": [
+        {"hi": "भाई", "roman": "bhai", "en": "bro", "usage": "universal male address"},
+        {"hi": "दीदी", "roman": "didi", "en": "sister (respectful)", "usage": "addressing older women"},
+        {"hi": "अंकल/आंटी", "roman": "uncle/aunty", "en": "uncle/aunty", "usage": "any older adult, not just relatives"},
+        {"hi": "पागल", "roman": "pagal", "en": "crazy", "usage": "affectionate or exasperated"},
+        {"hi": "बकवास", "roman": "bakwas", "en": "nonsense/rubbish", "usage": "dismissing something"},
+        {"hi": "जुगाड़", "roman": "jugaad", "en": "creative hack/workaround", "usage": "resourcefulness"},
+        {"hi": "चिल", "roman": "chill", "en": "chill/relax", "usage": "Hinglish, common among youth"},
+        {"hi": "सॉलिड", "roman": "solid", "en": "solid/great", "usage": "Hinglish approval"}
+      ]
+    },
+    "register_layers": {
+      "description": "语体分层 — 不同角色类型的 Hindi/English 比例",
+      "young_urban": {
+        "ratio": "60% Hindi + 40% English",
+        "features": "Hinglish 为主，code-switching 自然，emoji 意识",
+        "example": "Yaar, mujhe lagta hai ki ye plan work nahi karega. Like, basically humein kuch aur sochna padega."
+      },
+      "middle_aged_traditional": {
+        "ratio": "85% Hindi + 15% English",
+        "features": "纯Hindi偏多，基本英语词（phone, office, ok）仍然使用",
+        "example": "बेटा, ये सब ठीक है, लेकिन office में तुम्हारा performance कैसा है?"
+      },
+      "rural_small_town": {
+        "ratio": "95% Hindi + 5% English (or regional)",
+        "features": "纯Hindi + 方言色彩，最少的英语词",
+        "example": "अरे भइया, ई का हो रहा है? हमको कुछ समझ नहीं आ रहा।"
+      },
+      "elder_formal": {
+        "ratio": "90% Hindi + 10% Urdu/Sanskrit loanwords",
+        "features": "更正式，可能有 Urdu/Sanskrit 词汇倾向，但不是AI式过度 Sanskritized",
+        "example": "बच्चे, ज़िन्दगी में सब्र रखना सीखो। हर मुश्किल का हल निकलता है।"
+      }
+    },
+    "dialogue_tag_rules": {
+      "workhorse": "बोला/बोली (bola/boli — said m/f)",
+      "occasional": ["पूछा (puchha — asked)", "जवाब दिया (jawab diya — replied)"],
+      "suspect_if_overused": ["फुसफुसाया (phusfusaya — whispered)", "गुर्राया (gurraya — growled)", "चिल्लाया (chillaya — shouted)"],
+      "rule": "'बोला/बोली' should be 60%+ of all tags. Fancy tags max 2 per scene."
+    },
+    "interruption_patterns": {
+      "description": "Real Hindi dialogue has interruptions. Target: at least 1 per dialogue scene.",
+      "patterns": [
+        "— (em-dash cut-off mid-sentence)",
+        "... (trailing off)",
+        "second character speaks before first finishes"
+      ],
+      "example": "\"मैं बस यही कह रही थी कि—\" \"छोड़ ना यार, मुझे पता है।\""
+    }
+  },
+
+  "cultural_sensitivity": {
+    "description": "文化敏感度规则 — 极重要，违反可导致平台封禁或公众抵制",
+    "absolute_forbidden": [
+      "贬低任何宗教（特别是印度教 Hinduism 和伊斯兰教 Islam）",
+      "种姓歧视的正面描写或将种姓作为笑点",
+      "跨宗教恋爱的煽动性处理（'Love Jihad' 是极度敏感话题）",
+      "分裂主义内容（Kashmir, Khalistan 等）",
+      "对达利特 (Dalit) 群体的刻板描写",
+      "贬低国旗、国歌、军队",
+      "煽动宗教间对立的情节"
+    ],
+    "arranged_marriage_rules": {
+      "description": "Arranged marriage 在印度是主流，不是负面设定",
+      "dos": [
+        "现代 arranged marriage 有相亲、了解期、双方同意权",
+        "作为 romance 起点效果极好：'陌生人变爱人'的天然张力",
+        "Matrimonial apps (Shaadi.com, Bharat Matrimony) 是现代场景设置",
+        "家族参与是文化常态，不是'压迫'"
+      ],
+      "donts": [
+        "不要等同于 'forced marriage'（被迫婚姻）",
+        "不要将拒绝 arranged marriage 描写为'觉醒'或'现代化'",
+        "不要忽视经济/社会因素在婚姻决策中的作用"
+      ]
+    },
+    "bollywood_influence": {
+      "description": "Bollywood 元素可以作为文化锚点和共鸣触发器",
+      "usable_elements": [
+        "歌舞场景引用（不引用具体歌词，但可以提及歌曲/电影名）",
+        "'Interval' 概念 — 大反转放故事中间，类似 Bollywood 电影中场休息",
+        "经典场景原型：雨中浪漫、火车站离别、机场追人",
+        "对口型唱歌的浪漫联想",
+        "结婚场景的盛大描写（sangeet, mehndi, baraat）"
+      ]
+    }
+  },
+
+  "market_info": {
+    "platforms": {
+      "pratilipi": {
+        "type": "text",
+        "status": "主力文本平台",
+        "language": "Hindi + 其他印度语言",
+        "monetization": "Pratilipi Premium (subscription)"
+      },
+      "pocket_fm": {
+        "type": "audio drama",
+        "status": "巨大市场 — 86%听众偏好 audio drama",
+        "note": "写作时需考虑朗读效果和声音表演空间"
+      },
+      "kuku_fm": {
+        "type": "audio",
+        "status": "增长中",
+        "note": "与 Pocket FM 竞争"
+      },
+      "matrubharti": {
+        "type": "text",
+        "status": "二线平台",
+        "language": "Hindi + Gujarati + Marathi"
+      }
+    },
+    "hot_genres_2026": {
+      "drama": "40%",
+      "romance": "37%",
+      "fantasy": "37%",
+      "thriller": "34%"
+    },
+    "hot_tropes": [
+      "arranged marriage — 相亲/包办婚姻中的爱情觉醒",
+      "billionaire CEO — 印度版霸总（industrialist/business tycoon）",
+      "office romance — IT company / startup 背景",
+      "mythology 改编 — Ramayana/Mahabharata/regional myths 现代演绎",
+      "mafia romance — Mumbai underworld",
+      "college romance — IIT/medical college 背景",
+      "small town girl in big city — 乡村女孩进城",
+      "second marriage — 再婚主题，挑战社会偏见",
+      "revenge drama — 家族复仇"
+    ],
+    "festival_windows": {
+      "diwali": {"months": "10-11月", "theme": "家庭团聚、新开始、灯光浪漫"},
+      "holi": {"months": "3月", "theme": "色彩、放纵、跨阶层接触"},
+      "navratri": {"months": "9-10月", "theme": "女性力量、舞蹈(Garba/Dandiya)"},
+      "karva_chauth": {"months": "10-11月", "theme": "夫妻深情、sacrifice"},
+      "valentines_day": {"months": "2月", "theme": "现代爱情、年轻受众"}
+    },
+    "audio_writing_tips": [
+      "短句为主 — 听众无法回看",
+      "对话驱动 — 便于不同声优演绎",
+      "声音线索 — 描写声音（门响、雨声、脚步）增强沉浸感",
+      "章节末尾留悬念 — 音频平台靠 cliffhanger 留存",
+      "避免长段落描写 — 音频中容易走神"
+    ]
+  },
+
+  "statistical_thresholds": {
+    "description": "统计层门槛 — 可量化检测",
+    "sentence_length_stddev_min": 8,
+    "paragraph_length_cv_min": 0.3,
+    "simile_per_1000_chars_max": 2,
+    "scene_divider_per_chapter_max": 2,
+    "tier1_count_max": 0,
+    "tier2_per_paragraph_max": 2,
+    "dialogue_incomplete_ratio_min": 0.2,
+    "hinglish_ratio_urban_min": 0.2,
+    "filler_particle_per_scene_min": 2
+  }
+}

@@ -1,0 +1,182 @@
+{
+  "language": "en",
+  "version": "1.0",
+  "source": "NousResearch/autonovel + sam-paech/antislop-sampler + market research 2026-04",
+  "tier1_kill": {
+    "description": "Kill on sight. Zero tolerance. One occurrence = rewrite.",
+    "words": {
+      "generic_slop": [
+        "delve", "utilize", "leverage", "facilitate", "elucidate",
+        "embark", "endeavor", "encompass", "multifaceted", "tapestry",
+        "testament", "paradigm", "synergy", "holistic", "catalyze",
+        "juxtapose", "nuanced", "realm", "myriad", "plethora",
+        "underscore", "galvanize", "cornerstone", "streamline"
+      ],
+      "romance_slop": [
+        "obsidian eyes", "velvet voice", "something shifted between them",
+        "her breath hitched", "a shiver ran down her spine",
+        "his eyes darkened", "sending shivers down",
+        "a profound sense of", "voice barely above a whisper",
+        "kaleidoscope of emotions", "symphony of sensations",
+        "the air between them crackled", "electricity coursed through",
+        "a dance of", "the weight of his words settled",
+        "something primal stirred", "her wolf howled in recognition"
+      ],
+      "filler_transitions": [
+        "it's worth noting that", "it's important to note that",
+        "importantly", "notably", "interestingly",
+        "furthermore", "moreover", "additionally",
+        "in today's fast-paced world", "in today's digital world",
+        "not just X, but Y"
+      ],
+      "ai_character_names": [
+        "Elara", "Kael", "Seraphina", "Thorne", "Lyra", "Caspian"
+      ]
+    }
+  },
+  "tier2_suspect": {
+    "description": "Fine individually. 3+ in one paragraph = rewrite trigger.",
+    "words": {
+      "adjectives_adverbs": [
+        "robust", "comprehensive", "seamless", "seamlessly",
+        "cutting-edge", "innovative", "intricate", "profound",
+        "pivotal", "transformative", "enduring", "vibrant"
+      ],
+      "verbs": [
+        "resonate", "harness", "navigate", "cultivate", "bolster",
+        "foster", "enhance", "elevate", "optimize", "empower"
+      ],
+      "romance_cluster": [
+        "jaw clenched", "fists clenched", "gaze",
+        "murmured", "whispered", "something in his eyes",
+        "the ghost of a smile", "warmth pooled in",
+        "heart hammered", "pulse quickened", "blood roared",
+        "despite himself", "despite herself",
+        "couldn't help but", "could not help but"
+      ]
+    }
+  },
+  "tier3_waste": {
+    "description": "Delete entirely. Zero information value.",
+    "phrases": [
+      "let's dive into", "at the end of the day",
+      "it goes without saying", "needless to say",
+      "as previously mentioned", "as we all know",
+      "it should be noted that", "in conclusion",
+      "to put it simply", "in a nutshell"
+    ]
+  },
+  "structural_antipatterns": {
+    "SP01_overexplain": {
+      "name": "Show-then-tell",
+      "description": "Action/dialogue immediately followed by emotional explanation",
+      "example_bad": "His hands shook. He was afraid.",
+      "example_good": "His hands shook.",
+      "fix": "Trust the image. Cut the explanation."
+    },
+    "SP02_triadic_listing": {
+      "name": "Triadic listing",
+      "description": "Defaulting to groups of three adjectives, sensations, or options",
+      "example_bad": "passion, desire, and something she couldn't name",
+      "fix": "Use two, or use irregular counts"
+    },
+    "SP03_negative_assertion": {
+      "name": "Negative assertion repetition",
+      "description": "'He did not X. He did not Y. He did not Z.' pattern",
+      "fix": "Max one per chapter. Use active statements."
+    },
+    "SP04_thought_cataloging": {
+      "name": "Thought cataloging",
+      "description": "'She thought about X. She thought about Y.' list-thinking",
+      "fix": "Use fragmented interiority, action beats, dialogue"
+    },
+    "SP05_simile_crutch": {
+      "name": "Simile overload",
+      "description": "'like X' / 'as if Y' more than 2 per 1000 words",
+      "fix": "Use metaphor, action, or concrete detail instead"
+    },
+    "SP06_section_break_abuse": {
+      "name": "Section break abuse",
+      "description": "5+ scene breaks per chapter",
+      "fix": "Max 2 per chapter, only for time/location jumps"
+    },
+    "SP07_paragraph_uniformity": {
+      "name": "Paragraph uniformity",
+      "description": "All paragraphs cluster at 4-6 sentences",
+      "fix": "Vary: 1-sentence punches, 8-sentence builds"
+    },
+    "SP08_predictable_arc": {
+      "name": "Predictable emotional arc",
+      "description": "Beats arrive exactly on schedule like clockwork",
+      "fix": "Add surprises: wrong dialogue, premature eruptions"
+    },
+    "SP09_chapter_end_repeat": {
+      "name": "Repetitive chapter endings",
+      "description": "Same structural closing pattern reused across chapters",
+      "fix": "Each ending must be unique in structure"
+    },
+    "SP10_dialogue_symmetry": {
+      "name": "Dialogue symmetry",
+      "description": "Characters share rhetorical patterns: 'I'm not saying X. I'm saying Y.'",
+      "fix": "No two characters share the same sentence structure"
+    },
+    "SP11_bookish_dialogue": {
+      "name": "Bookish dialogue",
+      "description": "Complete, grammatically perfect sentences in speech. No contractions.",
+      "fix": "Add contractions, fragments, interruptions, filler words"
+    },
+    "SP12_scene_summary_imbalance": {
+      "name": "Scene-summary imbalance",
+      "description": "Over-reliance on 'the morning passed' summaries",
+      "fix": "70%+ should be in-scene with dialogue and action"
+    }
+  },
+  "dialogue_naturalness": {
+    "contraction_rules": {
+      "description": "In dialogue, contractions are the DEFAULT. Uncontracted = emphasis only.",
+      "must_contract": {
+        "do not": "don't", "cannot": "can't", "will not": "won't",
+        "it is": "it's", "I am": "I'm", "you are": "you're",
+        "they are": "they're", "we are": "we're", "he is": "he's",
+        "she is": "she's", "would not": "wouldn't", "could not": "couldn't",
+        "should not": "shouldn't", "I have": "I've", "I will": "I'll"
+      }
+    },
+    "filler_words": {
+      "description": "Natural speech includes these. Zero = AI flag. Target: 1-3 per scene.",
+      "words": ["I mean", "like", "you know", "honestly", "look", "well", "anyway", "so", "right", "okay"]
+    },
+    "interruption_markers": {
+      "description": "Real speech has interruptions. Target: at least 1 per extended dialogue scene.",
+      "patterns": ["--", "em-dash cut-off", "trailing off with ..."]
+    },
+    "dialogue_tag_rules": {
+      "workhorse": "said",
+      "occasional": ["asked", "replied"],
+      "suspect_if_overused": ["murmured", "whispered", "breathed", "growled", "purred"],
+      "rule": "'said' should be 60%+ of all tags. Fancy tags max 2 per scene."
+    }
+  },
+  "dreame_market": {
+    "hot_tropes_2026": [
+      "rejected mate (werewolf) — heroine rejected, gets stronger, alpha regrets",
+      "contract marriage to billionaire — forced proximity, slow burn",
+      "alpha's regret — male lead realizes mistake too late",
+      "betrayal + revenge — mate/pack betrayal, comeback arc",
+      "love triangle with supernatural elements",
+      "secret identity / hidden power",
+      "enemies to lovers",
+      "grumpy/sunshine",
+      "second chance romance",
+      "found family"
+    ],
+    "chapter_rules": {
+      "word_count": "1200-1500 words per chapter",
+      "total_length": "30-80 chapters",
+      "free_chapters": "5-10 chapters free, paywall at strongest hook",
+      "update_frequency": "daily or every-other-day",
+      "chapter1_rule": "Must have chemistry OR conflict in chapter 1",
+      "chapter3_rule": "Core conflict must be established by chapter 3"
+    }
+  }
+}

@@ -1,0 +1,522 @@
+{
+  "language": "ar",
+  "dialect": "gulf",
+  "version": "1.0",
+  "updated": "2026-04-02",
+  "description": "阿拉伯语（海湾/UAE方向）ANTI-SLOP 禁词系统 — 针对 Abjjad/Dreame Arabic 平台优化",
+  "source": "Gulf Arabic sociolinguistic research + Turki al-Hamad cultural framework + market research 2026-04",
+
+  "tier1_kill": {
+    "description": "见即杀 — 出现一次就必须替换",
+    "words": {
+      "overly_formal_transitions": [
+        {
+          "ar": "في هذا السياق",
+          "roman": "fi hadha al-siyaq",
+          "en": "In this context",
+          "fix": "直接说事情，不需要框架标记"
+        },
+        {
+          "ar": "من الجدير بالذكر",
+          "roman": "min al-jadir bil-dhikr",
+          "en": "It is worth mentioning",
+          "fix": "删除，直接写内容"
+        },
+        {
+          "ar": "يلعب دوراً محورياً",
+          "roman": "yal'ab dawran mihwariyyan",
+          "en": "Plays a pivotal role",
+          "fix": "用具体动作替代抽象描述"
+        },
+        {
+          "ar": "علاوة على ذلك",
+          "roman": "'ilawatan 'ala dhalik",
+          "en": "Furthermore",
+          "fix": "直连下一句，无需过渡"
+        },
+        {
+          "ar": "في ضوء ما سبق",
+          "roman": "fi daw' ma sabaq",
+          "en": "In light of the above",
+          "fix": "学术用语，小说中禁用"
+        },
+        {
+          "ar": "لا يمكن إنكار",
+          "roman": "la yumkin inkar",
+          "en": "It cannot be denied",
+          "fix": "直接陈述事实"
+        },
+        {
+          "ar": "تجدر الإشارة إلى",
+          "roman": "tajdur al-ishara ila",
+          "en": "It should be pointed out",
+          "fix": "删除，叙述不需要指路牌"
+        },
+        {
+          "ar": "من المهم أن نلاحظ",
+          "roman": "min al-muhim an nulahez",
+          "en": "It is important to note",
+          "fix": "如果重要，读者自然会知道"
+        }
+      ],
+      "romance_slop": [
+        {
+          "ar": "ارتجف قلبها",
+          "roman": "irtajafa qalbuha",
+          "en": "Her heart trembled",
+          "fix": "用具体身体反应：手指发麻、嗓子发紧、脚步停顿"
+        },
+        {
+          "ar": "شعرت بقشعريرة",
+          "roman": "sha'arat bi-qash'arira",
+          "en": "She felt a shiver",
+          "fix": "写触发物而非结果：他的手指擦过她手背——就那么一下"
+        },
+        {
+          "ar": "عيناه المظلمتان",
+          "roman": "aynahu al-muzlimataan",
+          "en": "His dark eyes",
+          "fix": "具体化：棕色的、带笑的、避开她的"
+        },
+        {
+          "ar": "شيء ما تغير بينهما",
+          "roman": "shay' ma taghayyar baynahuma",
+          "en": "Something changed between them",
+          "fix": "写具体的变化：他递咖啡时手停了一秒"
+        }
+      ]
+    }
+  },
+
+  "tier2_suspect": {
+    "description": "可疑词 — 单段3个以上触发重写",
+    "words": [
+      {
+        "ar": "ومع ذلك",
+        "roman": "wa ma'a dhalik",
+        "en": "however"
+      },
+      {
+        "ar": "بالإضافة إلى ذلك",
+        "roman": "bil-idafa ila dhalik",
+        "en": "in addition"
+      },
+      {
+        "ar": "من ناحية أخرى",
+        "roman": "min nahiya ukhra",
+        "en": "on the other hand"
+      },
+      {
+        "ar": "بلا شك",
+        "roman": "bila shakk",
+        "en": "without doubt"
+      },
+      {
+        "ar": "في الواقع",
+        "roman": "fil-waqi'",
+        "en": "in fact"
+      },
+      {
+        "ar": "أيضاً",
+        "roman": "aydan",
+        "en": "also (overused)"
+      },
+      {
+        "ar": "لذلك",
+        "roman": "lidhalik",
+        "en": "therefore"
+      }
+    ]
+  },
+
+  "tier3_waste": {
+    "description": "废话短语 — 全删，无讨论余地",
+    "phrases": [
+      {
+        "ar": "باختصار",
+        "roman": "bikhtisar",
+        "en": "in short"
+      },
+      {
+        "ar": "خلاصة القول",
+        "roman": "khulasat al-qawl",
+        "en": "in conclusion"
+      },
+      {
+        "ar": "كما ذكرنا سابقاً",
+        "roman": "kama dhakarna sabiqan",
+        "en": "as mentioned earlier"
+      },
+      {
+        "ar": "غني عن القول",
+        "roman": "ghani 'an al-qawl",
+        "en": "needless to say"
+      }
+    ]
+  },
+
+  "structural_antipatterns": {
+    "description": "14个结构反模式 — 检测到即标记（含12个通用 + 2个阿语特色）",
+    "patterns": [
+      {
+        "id": "SP01",
+        "name": "过度解释 (Show-then-tell)",
+        "signal": "动作/对话后紧跟情感解释",
+        "fix": "信任画面，砍掉解释段"
+      },
+      {
+        "id": "SP02",
+        "name": "三连列举",
+        "signal": "形容词/感官/动作总是三个一组",
+        "fix": "用两个或不规则数量"
+      },
+      {
+        "id": "SP03",
+        "name": "否定三连",
+        "signal": "لم يكن... لم يكن... بل كان 模式反复",
+        "fix": "全文最多1次"
+      },
+      {
+        "id": "SP04",
+        "name": "思考清单化",
+        "signal": "فكرت في... فكرت في... 列表式思维",
+        "fix": "用碎片动作、闪回、对话替代"
+      },
+      {
+        "id": "SP05",
+        "name": "比喻过密",
+        "signal": "每千字超过2个明喻 (كأنّ / مثل)",
+        "fix": "每千字最多1个明喻，多用暗喻"
+      },
+      {
+        "id": "SP06",
+        "name": "分割线依赖",
+        "signal": "用 --- 或 *** 逃避场景过渡",
+        "fix": "每章最多2个，仅时空大跳转"
+      },
+      {
+        "id": "SP07",
+        "name": "段落均匀",
+        "signal": "连续5段以上长度相近",
+        "fix": "加入1-2句冲击短段"
+      },
+      {
+        "id": "SP08",
+        "name": "情绪弧可预测",
+        "signal": "压抑→爆发→释然 模板循环",
+        "fix": "加入意外：错误时机的笑、无声崩溃"
+      },
+      {
+        "id": "SP09",
+        "name": "章末公式化",
+        "signal": "每章以感悟句或悬念句结尾",
+        "fix": "可以用动作、对话、半句话结尾"
+      },
+      {
+        "id": "SP10",
+        "name": "对话书面化 (Bookish dialogue)",
+        "signal": "角色说话像写作文",
+        "fix": "加犹豫、打断、答非所问、不完整句"
+      },
+      {
+        "id": "SP11",
+        "name": "对话对称",
+        "signal": "两个角色用相同句式结构说话",
+        "fix": "每个角色有独特语言DNA"
+      },
+      {
+        "id": "SP12",
+        "name": "场景/概述失衡",
+        "signal": "用概述代替即时场景",
+        "fix": "70%+ 应是即时场景（有对话/动作/感官）"
+      },
+      {
+        "id": "SP13_AR",
+        "name": "MSA/Fusha 过度使用",
+        "signal": "全文纯标准阿拉伯语，无方言色彩，像新闻稿或教科书",
+        "fix": "叙述用 MSA 为底+海湾词汇点缀，对话必须混入方言表达",
+        "examples": {
+          "bad": "قالت: \"أنا لا أرغب في الذهاب إلى هناك\"",
+          "good": "قالت: \"ما أبي أروح هناك\"",
+          "bad_roman": "qalat: 'ana la arghab fi al-dhahab ila hunak'",
+          "good_roman": "qalat: 'ma abi aruh hinak'"
+        }
+      },
+      {
+        "id": "SP14_AR",
+        "name": "缺少英语借词",
+        "signal": "年轻角色对话中完全无英语词，不符合海湾实际",
+        "fix": "年轻角色对话自然混入 meeting, deadline, cool, sorry 等",
+        "examples": {
+          "bad": "لدينا اجتماع في الموعد النهائي",
+          "good": "عندنا meeting بكرة، الـdeadline قرب",
+          "bad_roman": "ladayna ijtima' fil-maw'id al-niha'i",
+          "good_roman": "'indna meeting bukra, al-deadline girrab"
+        }
+      }
+    ]
+  },
+
+  "dialogue_naturalness": {
+    "description": "对话自然度规则 — 海湾方言特化",
+    "gulf_dialect_words": {
+      "description": "必须包含的海湾方言口语元素",
+      "religious_expressions": [
+        {
+          "ar": "إن شاء الله",
+          "roman": "inshallah",
+          "en": "God willing",
+          "usage": "用于未来计划、承诺、也用于委婉拒绝（语境决定含义）"
+        },
+        {
+          "ar": "ما شاء الله",
+          "roman": "mashallah",
+          "en": "God has willed it",
+          "usage": "赞美、惊叹、避免嫉妒（看到好事时说）"
+        },
+        {
+          "ar": "يا الله",
+          "roman": "ya allah",
+          "en": "Oh God",
+          "usage": "惊讶、催促、感叹"
+        },
+        {
+          "ar": "والله",
+          "roman": "wallah",
+          "en": "I swear by God",
+          "usage": "强调真实性、表达惊讶（极高频口语）"
+        },
+        {
+          "ar": "سبحان الله",
+          "roman": "subhanallah",
+          "en": "Glory to God",
+          "usage": "惊叹、感慨"
+        },
+        {
+          "ar": "الحمد لله",
+          "roman": "alhamdulillah",
+          "en": "Praise be to God",
+          "usage": "表达感恩、回答'你好吗'"
+        }
+      ],
+      "terms_of_address": [
+        {
+          "ar": "حبيبي / حبيبتي",
+          "roman": "habibi / habibti",
+          "en": "my dear (m/f)",
+          "usage": "亲密称呼，朋友/恋人/家人间都用"
+        },
+        {
+          "ar": "يا عمري",
+          "roman": "ya 'umri",
+          "en": "my life",
+          "usage": "极度亲密的称呼"
+        },
+        {
+          "ar": "يا أخوي / يا أختي",
+          "roman": "ya akhuy / ya ukhti",
+          "en": "bro / sis",
+          "usage": "友好称呼，非真正兄弟姐妹也用"
+        }
+      ],
+      "filler_particles": [
+        {
+          "ar": "يعني",
+          "roman": "ya'ni",
+          "en": "I mean / like",
+          "usage": "极高频填充词，相当于英语的 like/I mean"
+        },
+        {
+          "ar": "خلاص",
+          "roman": "khalas",
+          "en": "enough / done / that's it",
+          "usage": "结束话题、表达烦躁、确认完成"
+        },
+        {
+          "ar": "عادي",
+          "roman": "'aadi",
+          "en": "normal / it's fine / whatever",
+          "usage": "表达无所谓、安慰、轻描淡写"
+        },
+        {
+          "ar": "هيه",
+          "roman": "heh",
+          "en": "yeah / right",
+          "usage": "随意肯定"
+        },
+        {
+          "ar": "أي والله",
+          "roman": "ee wallah",
+          "en": "yeah, for real",
+          "usage": "强烈肯定"
+        },
+        {
+          "ar": "لا لا",
+          "roman": "la la",
+          "en": "no no",
+          "usage": "强调否定、纠正"
+        }
+      ],
+      "english_loanwords": {
+        "description": "海湾年轻人日常高频使用的英语借词 — 对话中必须自然混入",
+        "words": [
+          "meeting", "deadline", "cool", "okay", "nice", "sorry",
+          "thanks", "actually", "basically", "project", "lifestyle",
+          "WhatsApp", "Instagram", "mall", "parking", "brunch",
+          "weekend", "plan", "mood", "vibe", "random", "literally"
+        ],
+        "usage_rule": "直接用英语写入阿语对话，不翻译。年轻角色(18-35)对话中英语词占比5-15%"
+      }
+    },
+    "interruption_markers": {
+      "description": "真实对话有打断。每个扩展对话场景至少1次。",
+      "patterns": ["—", "em-dash 切断", "... 声音渐弱", "被另一个角色抢话"]
+    },
+    "incomplete_sentences": {
+      "description": "不完整句是人类对话标志。目标：20%+ 对话行不完整。",
+      "examples": [
+        {
+          "bad": "أنا لا أعرف ماذا أفعل بعد الآن",
+          "bad_roman": "ana la a'rif madha af'al ba'd al-aan",
+          "good": "ما أدري... يعني... خلاص",
+          "good_roman": "ma adri... ya'ni... khalas"
+        }
+      ]
+    },
+    "code_switching": {
+      "description": "阿英混用 (code-switching) — 海湾城市年轻人的真实说话方式",
+      "examples": [
+        {
+          "context": "讨论工作",
+          "text": "الـmeeting كان so boring، يعني literally ما فيه أي point",
+          "roman": "al-meeting kan so boring, ya'ni literally ma fih ay point"
+        },
+        {
+          "context": "约朋友",
+          "text": "يلا let's go للـmall، أبي أشوف الـsale",
+          "roman": "yalla let's go lil-mall, abi ashuf al-sale"
+        }
+      ]
+    }
+  },
+
+  "cultural_sensitivity": {
+    "description": "文化敏感度规则 — 极重要，违反可导致平台封禁/法律问题",
+    "framework": "Turki al-Hamad 三大禁忌：宗教、政治、性",
+
+    "absolute_prohibitions": [
+      {
+        "id": "CS01",
+        "rule": "亵渎伊斯兰教或先知穆罕默德",
+        "severity": "FATAL — 绝对禁止，无例外"
+      },
+      {
+        "id": "CS02",
+        "rule": "批评王室或统治家族（UAE/沙特/卡塔尔等）",
+        "severity": "FATAL — 绝对禁止，无例外"
+      },
+      {
+        "id": "CS03",
+        "rule": "同性恋内容（任何形式）",
+        "severity": "FATAL — 绝对禁止，无例外"
+      },
+      {
+        "id": "CS04",
+        "rule": "煽动教派冲突（逊尼/什叶）",
+        "severity": "FATAL — 绝对禁止，无例外"
+      },
+      {
+        "id": "CS05",
+        "rule": "饮酒/毒品的正面描写",
+        "severity": "FATAL — 可作为负面情节元素但不可美化"
+      },
+      {
+        "id": "CS06",
+        "rule": "明确性描写",
+        "severity": "FATAL — 用 Halal Romance 规则替代"
+      }
+    ],
+
+    "halal_romance_rules": {
+      "description": "Halal Romance 边界 — 允许情感深度，禁止越线",
+      "allowed": [
+        "表达爱慕、思念、心跳加速等情感",
+        "Courtship 过程（在家族知情/安排下更安全）",
+        "情感暗涌、未说出口的爱意",
+        "眼神交流、偶然触碰带来的电流感",
+        "fade-to-black：暗示而非明写",
+        "婚后亲密场景可以更大胆但仍不写细节"
+      ],
+      "prohibited": [
+        "美化婚外关系（可作为冲突但角色须承担后果）",
+        "详细性描写（任何程度）",
+        "未婚同居的正面呈现"
+      ],
+      "techniques": [
+        "Fade-to-black：场景切到第二天早晨/下一章",
+        "暗示：门关上了/灯灭了/然后是沉默",
+        "情感张力代替肉体描写：他们之间的空气凝固了",
+        "感官聚焦：香水味、手指温度、呼吸声——到此为止"
+      ],
+      "hijab_rule": "头巾作为个人选择呈现，不强迫不贬低。戴与不戴都是有效的角色设定。"
+    }
+  },
+
+  "market_info": {
+    "platforms": [
+      {
+        "name": "Abjjad",
+        "model": "订阅制",
+        "audience": "偏文学、知识分子读者"
+      },
+      {
+        "name": "Dreame Arabic",
+        "model": "章节付费",
+        "audience": "大众读者、年轻女性为主"
+      }
+    ],
+    "hot_themes": [
+      "传统 vs 现代冲突（家族期望 vs 个人选择）",
+      "Sheikh romance（富豪/部落领袖+独立女性）",
+      "家族荣誉与个人幸福的拉扯",
+      "Blood feud + arranged marriage（世仇联姻）",
+      "海归冲突（西方教育 vs 传统价值观）",
+      "女性职场崛起（在传统框架内的突破）"
+    ],
+    "festival_windows": [
+      {
+        "name": "Ramadan",
+        "timing": "伊历9月（约30天）",
+        "note": "最大内容消费窗口 — 斋月期间阅读量暴增，适合长篇连载"
+      },
+      {
+        "name": "Eid al-Fitr",
+        "timing": "斋月结束后",
+        "note": "轻松欢乐主题，家庭团聚"
+      },
+      {
+        "name": "Eid al-Adha",
+        "timing": "伊历12月10日",
+        "note": "牺牲节，可用家族/荣誉/牺牲主题"
+      },
+      {
+        "name": "UAE National Day",
+        "timing": "12月2日",
+        "note": "爱国主题 + UAE 设定小说推广窗口"
+      }
+    ]
+  },
+
+  "statistical_thresholds": {
+    "description": "统计层门槛 — 可量化检测",
+    "sentence_length_stddev_min": 8,
+    "paragraph_length_cv_min": 0.3,
+    "simile_per_1000_chars_max": 2,
+    "scene_divider_per_chapter_max": 2,
+    "tier1_count_max": 0,
+    "tier2_per_paragraph_max": 2,
+    "dialogue_incomplete_ratio_min": 0.2,
+    "english_loanword_ratio_youth_dialogue": "0.05-0.15",
+    "gulf_dialect_ratio_dialogue": "0.3-0.5"
+  }
+}
